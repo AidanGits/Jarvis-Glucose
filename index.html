@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b13">
+<title>J.A.R.V.I.S. — Medical Alert</title>
+<style>
+:root{--cyan:#56dfff;--blue:#168dff;--line:#14506c;--white:#e9f8ff;--red:#ff5364}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#0c2940,#06111d 42%,#02050a 85%);color:var(--white);font-family:Arial,sans-serif;letter-spacing:.04em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#4dc4ff22 1px,transparent 1px),linear-gradient(90deg,#4dc4ff22 1px,transparent 1px);background-size:34px 34px}
+main{width:min(900px,94%);margin:auto;padding:25px 0 40px;position:relative}
+header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px;color:#79aabd;font-size:11px;letter-spacing:.16em}
+.status{color:var(--cyan)}
+h1{text-align:center;font-size:clamp(32px,7vw,56px);font-weight:300;letter-spacing:.18em;margin:30px 0 5px;text-shadow:0 0 20px #168dff88}
+.sub{text-align:center;color:#79aabd;font-size:10px;letter-spacing:.2em;margin-bottom:25px}
+.reactor{width:130px;height:130px;margin:0 auto 22px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 20px #168dff77,inset 0 0 22px #168dff44}
+.reactor:before,.reactor:after{content:"";position:absolute;inset:9px;border:1px dashed #56dfff99;border-radius:50%;animation:spin 18s linear infinite}
+.reactor:after{inset:20px;border-style:solid;animation-direction:reverse;animation-duration:12s}
+.core{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#fff,#65dcff 25%,#168dff 60%,#06375d 80%);box-shadow:0 0 20px var(--cyan),0 0 42px var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{margin:14px 0;padding:20px;background:linear-gradient(135deg,#0a1b2aee,#050d17ee);border:1px solid var(--line);box-shadow:0 0 22px #006da522;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px))}
+h2{font-size:13px;letter-spacing:.18em;color:var(--cyan);font-weight:500;margin:0 0 13px}
+.lead{font-size:clamp(18px,3.5vw,25px);line-height:1.45;margin:0}
+.small{font-size:13px;line-height:1.65;color:#b4d2df;letter-spacing:.02em}
+.alert{border-color:#a33b4b;box-shadow:0 0 22px #ff536422}
+.alert h2{color:#ff7a87}.alert .lead{font-weight:bold}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{border:1px solid #17445d;background:#06111c;padding:15px}
+.num{font-size:11px;color:var(--cyan);letter-spacing:.18em;margin-bottom:8px}
+.step p{margin:0;font-size:14px;line-height:1.55;letter-spacing:.02em}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+button,.call{display:inline-block;border:1px solid var(--cyan);background:#08243a;color:#dff9ff;padding:13px 17px;font-size:11px;letter-spacing:.14em;text-decoration:none;cursor:pointer}
+.call{border-color:var(--red);background:#35101a;color:white}
+footer{text-align:center;color:#668da1;font-size:10px;line-height:1.7;margin-top:22px}
+a{color:var(--cyan)}
+@media(max-width:600px){.steps{grid-template-columns:1fr}section{padding:16px}header{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
+</head>
+<body><main>
+<header><span>STARK INDUSTRIES // PERSONAL SYSTEM</span><span class="status">● MEDICAL ALERT ACTIVE</span></header>
+<h1>J.A.R.V.I.S.</h1>
+<div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM // EMERGENCY PROFILE</div>
+<div class="reactor" role="img" aria-label="Blue illuminated reactor"><div class="core"></div></div>
+
+<section><h2>MEDICAL IDENTIFICATION</h2>
+<p class="lead">This individual is prone to low blood sugar (hypoglycemia).</p>
+<p class="small">If I appear confused, unusually weak, shaky, sweaty, disoriented, or unresponsive, consider a low blood sugar emergency. Please assist me and do not leave me alone.</p></section>
+
+<section class="alert"><h2>PRIORITY ONE // IF I AM UNCONSCIOUS OR CANNOT SWALLOW</h2>
+<p class="lead">Do not give me food, candy, liquid, or glucose by mouth. I could choke.</p>
+<p class="small">Call 911 immediately. If my prescribed glucagon is available, administer it according to its instructions. If I am unconscious but breathing, place me on my side. Stay with me and monitor my breathing. Do not delay emergency help to look for a glucose meter.</p>
+<div class="actions"><a class="call" href="tel:911">CALL 911</a></div></section>
+
+<section><h2>PRIORITY TWO // IF I AM AWAKE AND CAN SWALLOW SAFELY</h2>
+<div class="steps">
+<div class="step"><div class="num">01 // CHECK</div><p>Check my blood glucose with my meter or continuous glucose monitor, if available.</p></div>
+<div class="step"><div class="num">02 // TREAT</div><p>If my blood glucose is below 70 mg/dL, give me 15 grams of fast-acting sugar, such as glucose tablets or 4 oz (½ cup) of regular juice or non-diet soda.</p></div>
+<div class="step"><div class="num">03 // WAIT</div><p>Wait 15 minutes, then check my blood glucose again. If it is still below 70 mg/dL, repeat the 15-gram treatment.</p></div>
+<div class="step"><div class="num">04 // STAY</div><p>Stay with me until I have recovered. If I worsen, cannot swallow safely, or do not improve, call 911.</p></div>
+</div></section>
+
+<section><h2>J.A.R.V.I.S. // VOICE BRIEFING</h2>
+<p class="small" id="spoken">A medical advisory. This individual is prone to low blood sugar. If he is conscious and able to swallow, check his blood glucose and provide fast-acting sugar if it is low. If he is unconscious or unable to swallow, do not administer anything by mouth. Contact emergency services immediately. If prescribed glucagon is available, use it as directed.</p>
+<div class="actions"><button id="speak" type="button">▶ PLAY J.A.R.V.I.S. BRIEFING</button><button id="stop" type="button">■ STOP AUDIO</button></div></section>
+
+<footer>PERSONAL EMERGENCY INFORMATION // NOT A SUBSTITUTE FOR EMERGENCY MEDICAL CARE<br>
+Follow my individualized emergency plan and the instructions supplied with any glucagon device.<br>
+<a href="https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/severe" target="_blank" rel="noopener">American Diabetes Association</a> · <a href="https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html" target="_blank" rel="noopener">CDC</a>
+</footer></main>
+<script>
+const briefing=document.getElementById('spoken').textContent.trim();
+document.getElementById('speak').addEventListener('click',()=>{
+ if(!('speechSynthesis' in window)){alert('Speech playback is not supported by this browser.');return;}
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(briefing);u.rate=.88;u.pitch=.82;u.volume=1;window.speechSynthesis.speak(u);
+});
+document.getElementById('stop').addEventListener('click',()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();});
+</script></body></html>
